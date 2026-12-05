@@ -1,5 +1,6 @@
 package at.technikum_wien.rest_server.config;
 
+import at.technikum_wien.rest_server.service.ApiTokenService;
 import at.technikum_wien.rest_server.service.AppUserService;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -10,11 +11,11 @@ import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
-import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.HttpStatusEntryPoint;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 import org.springframework.security.web.header.writers.ReferrerPolicyHeaderWriter;
 
 @Configuration
@@ -23,8 +24,13 @@ public class SecurityConfig {
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http,
-                                                   DaoAuthenticationProvider authenticationProvider) throws Exception {
+                                                   DaoAuthenticationProvider authenticationProvider,
+                                                   ApiTokenService apiTokenService,
+                                                   AppUserService appUserService) throws Exception {
         http
+                // Desktop clients authenticate with a personal access token instead of a session
+                .addFilterBefore(new ApiTokenAuthenticationFilter(apiTokenService, appUserService),
+                        UsernamePasswordAuthenticationFilter.class)
                 .csrf(csrf -> csrf.disable())
                 .cors(Customizer.withDefaults())
                 .headers(headers -> headers
@@ -37,8 +43,10 @@ public class SecurityConfig {
                 // CSRF: the API is only used by the same-origin UI; the session cookie is
                 // SameSite=Strict + HttpOnly (see application.properties), so cross-site
                 // requests do not carry the session.
+                // Sessions are created only by AuthController on login (which also changes the session id).
+                // Do not set a sessionCreationPolicy here: it enables Spring's SessionManagementFilter,
+                // which would store access token logins in a session that outlives the token.
                 .sessionManagement(session -> session
-                        .sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED)
                         .sessionFixation(fixation -> fixation.changeSessionId()))
                 // Return 401 (instead of 403) for unauthenticated requests so the UI redirects to login
                 .exceptionHandling(ex -> ex.authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))
