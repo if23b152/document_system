@@ -16,7 +16,7 @@ import org.springframework.web.server.ResponseStatusException;
 import java.util.List;
 
 /**
- * Personal access tokens of the logged-in user (e.g. for the Explorer integration).
+ * Personal access tokens of the logged-in user (e.g. for the desktop client).
  * Only usable with a browser session: a token can never create, list or revoke tokens.
  */
 @RestController

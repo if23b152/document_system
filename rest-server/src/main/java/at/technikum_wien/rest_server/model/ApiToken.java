@@ -8,7 +8,7 @@ import lombok.Setter;
 import java.time.LocalDateTime;
 
 /**
- * Personal access token for clients without a browser session (e.g. the Explorer integration).
+ * Personal access token for clients without a browser session (e.g. the desktop client).
  * Only the SHA-256 of the secret is stored; the secret itself is shown once when it is created.
  */
 @Getter
@@ -27,7 +27,7 @@ public class ApiToken {
     @JoinColumn(name = "user_id", nullable = false)
     private AppUser user;
 
-    // Label chosen by the user, e.g. "Laptop – Explorer"
+    // Label chosen by the user, e.g. "Laptop"
     @Column(nullable = false, length = 60)
     private String name;
 

@@ -139,7 +139,7 @@ Both files are git-ignored; templates: [`.env.example`](.env.example), [`api.env
 
 ## API
 
-All endpoints are under `/api`. Except for `/api/auth/**`, every request requires a valid session – or, for clients without a browser such as the [Explorer integration](desktop/README.md), a personal access token:
+All endpoints are under `/api`. Except for `/api/auth/**`, every request requires a valid session – or, for clients without a browser such as the [desktop client](https://github.com/if23b152/dms-desktop), a personal access token:
 
 ```bash
 curl -H "Authorization: Bearer dms_…" http://localhost:8081/api/documents
@@ -175,7 +175,7 @@ curl -H "Authorization: Bearer dms_…" http://localhost:8081/api/documents
 | `GET` | `/api/documents/{id}/file` | stream the original PDF |
 | `GET` | `/api/documents/{id}/text` | extracted OCR text |
 | `GET` | `/api/documents/search?query=…` | full-text search |
-| `GET` | `/api/documents/by-hash/{sha256}` | find a document by the SHA-256 of its content (used by the [Explorer integration](desktop/README.md)) |
+| `GET` | `/api/documents/by-hash/{sha256}` | find a document by the SHA-256 of its content (used by the [desktop client](https://github.com/if23b152/dms-desktop)) |
 
 **Comments**
 

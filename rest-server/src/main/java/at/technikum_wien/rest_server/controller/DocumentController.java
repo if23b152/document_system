@@ -118,7 +118,7 @@ public class DocumentController {
                 .orElse(ResponseEntity.notFound().build()); // Or 404 Not Found
     }
 
-    // === GET: Find a document by the SHA-256 of its content (used by the Explorer integration) ===
+    // === GET: Find a document by the SHA-256 of its content (used by the desktop client) ===
     @GetMapping("/by-hash/{sha256}")
     @Transactional(readOnly = true)
     public ResponseEntity<DocumentResponse> getDocumentByContentHash(@PathVariable String sha256) {

@@ -9,7 +9,7 @@ import java.util.regex.Pattern;
 
 /**
  * SHA-256 of a document's content, as lowercase hex. It identifies a document independently
- * of its file name, so clients (e.g. the Explorer integration) can find a local file in the DMS.
+ * of its file name, so clients (e.g. the desktop client) can find a local file in the DMS.
  */
 public final class ContentHash {
 
